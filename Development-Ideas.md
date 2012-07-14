@@ -5,10 +5,11 @@ For bugs or minor things, you can also [add an issue](https://github.com/Ahlzen/
 ## Large projects
 
 * Use **Carto**, **Cascadenik**, **MapCSS** or a similar language for styling. A more compact and expressive language would make styling tweaks much more manageable. 
-* Support **on-demand** rendering. The (experimental) [tilestache](https://github.com/Ahlzen/TopOSM/tree/tilestache) branch already supports this, but significant performance improvements and cleanup would be required for this to be practical.
+* Support **on-demand rendering**. The (experimental) [tilestache](https://github.com/Ahlzen/TopOSM/tree/tilestache) branch already supports this, but significant performance improvements and cleanup would be required for this to be practical.
 * **Worldwide rendering**. This would require additional data sources for elevation (SRTM, ASTER, ...?), and hydrography (fall back on OSM?) outside of the US.
 * **Localized highway shields**, probably on a state level. See existing work on this topic, including Richard Weait's writeup (down?), [Phil Gold](http://lists.openstreetmap.org/pipermail/talk-us/2012-April/007735.html) (prototype [here](http://elrond.aperiodic.net/shields/)), and the OSM Wiki on [US Road Signs](http://wiki.openstreetmap.org/wiki/Road_signs_in_the_United_States).
 * **Remove dependency on mapnik patches.** This might be achieved by using the compositing features in future mapnik versions (see e.g. Artem Pavlenko's [smart halos](http://mapnik.org/news/2012/04/20/smart-halos/) experiments) or through a third party compositor like tilestache. Note that the [tilestache](https://github.com/Ahlzen/TopOSM/tree/tilestache) branch already works correctly with a stock mapnik. Each adds some complexity and performance penalty, however.
+* Try Mike Migurski's [DEM-tools](https://github.com/migurski/DEM-Tools) for hillshading? Other layers?
 
 ## Smaller Ideas
 
