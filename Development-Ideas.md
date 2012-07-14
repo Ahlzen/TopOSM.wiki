@@ -22,3 +22,4 @@ For bugs or minor things, you can also [add an issue](https://github.com/Ahlzen/
 * Render additional point features to the map? (kkenny)
 * Better trail visibility.
 * Improved typography.
+* Try point-in-polygon solution for labels as suggested by kkenny (while waiting for native mapnik support...)
