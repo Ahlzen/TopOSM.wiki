@@ -1,4 +1,4 @@
-This is a list of ideas for future improvements of TopOSM. Feel free to [contact me][Contact] and/or edit this page if you have additional ideas, comments on existing topics, or want to implement one.
+This is a list of ideas for future improvements of TopOSM. Feel free to [contact me](Contact) and/or edit this page if you have additional ideas, comments on existing topics, or want to implement one.
 
 For bugs or minor things, you can also [add an issue](https://github.com/Ahlzen/TopOSM/issues) on GitHub.
 
