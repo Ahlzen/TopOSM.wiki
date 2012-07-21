@@ -4,4 +4,4 @@ To see the an example of the maps it produces, see [http://toposm.com/](http://t
 
 Installation and usage notes can be found in the [readme file](https://github.com/Ahlzen/TopOSM/blob/master/README.md).
 
-For a list of ideas for future development, see [Development Ideas](Development Ideas).
+For a list of ideas for future development, see [Development Ideas](https://github.com/Ahlzen/TopOSM/wiki/Development-Ideas).
