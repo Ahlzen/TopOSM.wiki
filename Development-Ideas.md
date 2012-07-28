@@ -15,7 +15,6 @@ For bugs or minor things, you can also [add an issue](https://github.com/Ahlzen/
 ## Smaller Ideas
 
 * TODO: Fix nodata transparency for .vrt layers
-* TODO: Re-enable SVG shields
 
 ## Styling and Cartography
 
