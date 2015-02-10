@@ -1,5 +1,5 @@
 ## What is Toposm?
-Toposm is the combination of automated scripts and a set of styles that will take raw GIS data and turn it into a topographic map. http://toposm.ahlzen.com/
+Toposm is the combination of automated scripts and a set of styles that will take raw GIS data and turn it into a [topographic map.](http://toposm.ahlzen.com/)
 The project has three main steps. The first is downloading the data. The biggest challenge is finding the current location of data as administrators move these file around. The next step is importing the data into the PostgreSQL/Postgis database. PostrgresSQL is a flavor of a SQL database and and Postgis is an extension gives the database GIS specific functionality. My biggest challenges was getting this set up correctly. Finally, TopOSM uses Mapnik to pull the data out of the database and render it into a map.
 The three skills that are most helpful in using this project are PostgreSQL database administration, bash scripts, and python. 
 ## Requirements
@@ -7,7 +7,7 @@ OS I installed this project on Ubuntu 14.04. At one point, I tried a virtual co
 
 **Mapnik** The project includes a patch for Mapnik. The patch will only work on 2.0 and not the newer versions. I couldn't find Mapnik 2.0 in software repositories so I had to compile the source code. This version of Mapnik does seem to have a bug with SVG files. I got around this problem by pointing the xml files to the PNG equivalent.  
 
-**PostgreSQL / Postgis** Setting up the database and adding GIS tools killed a lot of time. I would install the suggested packages in the read me file (postgresql postgresql-contrib postgresql-server-dev-8.4 postgis) and follow more current online instructions. The troubleshooting information is all in stackexchange, but most of the solutions did not apply to my case. In short, follow this https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-14-04  and http://postgis.net/install/ 
+**PostgreSQL / Postgis** Setting up the database and adding GIS tools killed a lot of time. I would install the suggested packages in the read me file (postgresql postgresql-contrib postgresql-server-dev-8.4 postgis) and follow more current online instructions. The troubleshooting information is all in stackexchange, but most of the solutions did not apply to my case. In short, follow [this PostgresSQl instruction](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-14-04) and [this one for Postgis.](http://postgis.net/install/)
 
 ## Required Packages  
 
@@ -17,11 +17,11 @@ I just threw the whole list into "sudo apt-get install ..." and hoped for the be
 
 Sourcing the data files took some time. Over the last 3 years, the sources have changed and you'll need to figure out where the data is today. A fast internet connection that can be left unattended is very helpful so a desktop is much easier to use than a laptop in a coffee shop in this case. The private, non-government data (i.e. open street map data) was fairly straightforward to find. The openstreetmap importer (osm2pgsql) can handle the compressed format (I believe) so leave Planet.osm compressed .pbf format to save hard drive space. This project will need plenty.
 
-The government data was much harder to source as it seems like they are constantly changing file formats and locations. I see that there is some newer work (https://github.com/rpcarver/) that eliminates this problem.
+The government data was much harder to source as it seems like they are constantly changing file formats and locations. I see that there is [some newer work](https://github.com/rpcarver/) that eliminates this problem.
 
-All of the stream and river data is held in NHD shapefiles. However the data isn't currently released as a shapefiles. Look here (http://www.horizon-systems.) for shape files. The data was in a 4 dimensional zm format so you will need to convert it to 2 dimensions to get mapnik to recognize it. The postgis command ST_Force2D worked for me.
+All of the stream and river data is held in NHD shapefiles. However the data isn't currently released as a shapefiles. Look [here](http://www.horizon-systems.) for shape files. The data was in a 4 dimensional zm format so you will need to convert it to 2 dimensions to get mapnik to recognize it. The postgis command ST_Force2D worked for me.
 
-The NLCD has since released a 2011 version of the 2006 data. The data is not a tif, but I found a copy here (http://gis.ttu.edu/center/) If this link is broken, browse to the server and see if you can find a new link.
+The NLCD has since released a 2011 version of the 2006 data. The data is not a tif, but I found [a copy here](http://gis.ttu.edu/center/) If this link is broken, browse to the server and see if you can find a new link.
 
 The topography data is in 1/3 arcsecond DEM .tif files (I spent some time looking for 13 arcsecond data). n35w109.tif means that the data contains a 1 latitude x 1 longitude of data, with n 35 w 109 in the NorthWest corner. The USGS is hiding their open ftp servers. Use the national map viewer to download one of the these files. When they e-mail you the link, they reveal the ftp location. The format is in .img so use gdal_translate -of GTiff C:\temp\input\a.img C:\temp\output\a.tif to convert the data to a geotiff.
 
