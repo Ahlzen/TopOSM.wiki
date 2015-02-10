@@ -17,7 +17,7 @@ I just threw the whole list into "sudo apt-get install ..." and hoped for the be
 
 Sourcing the data files took some time. Over the last 3 years, the sources have changed and you'll need to figure out where the data is today. A fast internet connection that can be left unattended is very helpful so a desktop is much easier to use than a laptop in a coffee shop in this case. The private, non-government data (i.e. open street map data) was fairly straightforward to find. The openstreetmap importer (osm2pgsql) can handle the compressed format (I believe) so leave Planet.osm compressed .pbf format to save hard drive space. This project will need plenty.
 
-The government data was much harder to source as it seems like they are constantly changing file formats and locations. I see that there is [some newer work](https://github.com/rpcarver/) that eliminates this problem.
+The government data was much harder to source as it seems like they are constantly changing file formats and locations. I see that there is [some newer work](https://github.com/rpcarver/TopOSM) that eliminates this problem.
 
 All of the stream and river data is held in NHD shapefiles. However the data isn't currently released as a shapefiles. Look [here](http://www.horizon-systems.) for shape files. The data was in a 4 dimensional zm format so you will need to convert it to 2 dimensions to get mapnik to recognize it. The postgis command ST_Force2D worked for me.
 
