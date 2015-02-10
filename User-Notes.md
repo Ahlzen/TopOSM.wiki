@@ -1,7 +1,11 @@
 ## What is Toposm?
 Toposm is the combination of automated scripts and a set of styles that will take raw GIS data and turn it into a [topographic map.](http://toposm.ahlzen.com/)
 The project has three main steps. The first is downloading the data. The biggest challenge is finding the current location of data as administrators move these file around. The next step is importing the data into the PostgreSQL/Postgis database. PostrgresSQL is a flavor of a SQL database and and Postgis is an extension gives the database GIS specific functionality. My biggest challenges was getting this set up correctly. Finally, TopOSM uses Mapnik to pull the data out of the database and render it into a map.
-The three skills that are most helpful in using this project are PostgreSQL database administration, bash scripts, and python. 
+The three skills that are most helpful in using this project are PostgreSQL database administration, bash scripts, and python
+
+## What it isn't?
+The current status of this project will not allow to just download an executable program, double click, open up a nice GUI and starting printing off maps. You will need to adjust this project to your specific needs. 
+
 ## Requirements
 OS I installed this project on Ubuntu 14.04. At one point, I tried a virtual computer with 11.04 installed to match the current version at the time 3 years ago when the project was last worked on but this caused more problems. I would recommend anyone with Windows or Mac to try a virtual Linux machine to minimize OS specific issues.
 
