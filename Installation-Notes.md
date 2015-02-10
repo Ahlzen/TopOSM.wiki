@@ -21,7 +21,7 @@ The government data was much harder to source as it seems like they are constant
 
 All of the stream and river data is held in NHD shapefiles. However the data isn't currently released as a shapefiles. Look [here](http://www.horizon-systems.) for shape files. The data was in a 4 dimensional zm format so you will need to convert it to 2 dimensions to get mapnik to recognize it. The postgis command ST_Force2D worked for me.
 
-The NLCD has since released a 2011 version of the 2006 data. The data is not a tif, but I found [a copy here](http://gis.ttu.edu/center/) If this link is broken, browse to the server and see if you can find a new link.
+The NLCD has since released a 2011 version of the 2006 data. The data is not a tif, but I found [a copy here](http://gis.ttu.edu/center/Data/USLayers/US_Landcover/US_NLCD_2011_MRLC.zip) If this link is broken, browse to the server and see if you can find a new link.
 
 The topography data is in 1/3 arcsecond DEM .tif files (I spent some time looking for 13 arcsecond data). n35w109.tif means that the data contains a 1 latitude x 1 longitude of data, with n 35 w 109 in the NorthWest corner. The USGS is hiding their open ftp servers. Use the national map viewer to download one of the these files. When they e-mail you the link, they reveal the ftp location. The format is in .img so use gdal_translate -of GTiff C:\temp\input\a.img C:\temp\output\a.tif to convert the data to a geotiff.
 
